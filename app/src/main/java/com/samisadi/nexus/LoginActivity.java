@@ -55,7 +55,7 @@ public class LoginActivity extends AppCompatActivity {
                 Sync.authenticate(LoginActivity.this,
                         email.getText().toString(),
                         password.getText().toString(),
-                        null, null, null, null,
+                        null, null,
                         false,
                         new Sync.Callback<TrackerDatabase.User>() {
                             @Override
