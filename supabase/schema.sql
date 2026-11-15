@@ -120,6 +120,19 @@ create policy "messages updatable by recipient"
     with check (recipient = auth.jwt() ->> 'email');
 
 -- =====================================================================
+-- Sanity defaults: the app sends "upserts" that may omit a column (for example
+-- putLocation sends only one of name/address). These defaults keep that from
+-- failing with a NOT NULL violation.
+-- =====================================================================
+alter table public.profiles  alter column name       set default '';
+alter table public.profiles  alter column department set default '';
+alter table public.profiles  alter column phone      set default '';
+alter table public.profiles  alter column role       set default 'employee';
+alter table public.locations alter column name       set default '';
+alter table public.locations alter column address    set default '';
+alter table public.messages  alter column body       set default '';
+
+-- =====================================================================
 -- Optional: turn OFF "Confirm email" during testing so sign-up logs you in
 -- immediately. Dashboard -> Authentication -> Providers -> Email.
 -- =====================================================================
