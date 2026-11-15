@@ -7,9 +7,6 @@
     <string name="track_in_background">Track in the background</string>
     <string name="open_location_screen">Open tracking screen</string>
     <string name="waiting_for_gps">Waiting for a location fix…</string>
-    <string name="admin_panel">Admin panel</string>
-    <string name="registered_users">Registered users</string>
-    <string name="no_users_yet">No users registered yet.</string>
     <string name="no_location_yet">No location saved</string>
     <string name="sign_out">Sign out</string>
     <string name="refresh">Refresh</string>
@@ -31,4 +28,18 @@
     <string name="stop_background_tracking">Stop tracking</string>
     <string name="tracking_running">Tracking runs in the background until you stop it.</string>
     <string name="tracking_stopped">Tracking is off.</string>
+    <string name="app_name">Nexus</string>
+    <string name="create_server">Create server</string>
+    <string name="browse_servers">Browse servers</string>
+    <string name="activity">Activity</string>
+    <string name="no_servers_hint">You are not in any server yet.\n\nTap Create server to start one, or Browse servers to join one on this device.</string>
+    <string name="no_channels">This server has no channels.</string>
+    <string name="no_servers_to_join">No other servers exist on this device yet. Create one first.</string>
+    <string name="create_server_help">Servers hold your channels. Each new server starts with #general for chatting and 📍 location for sharing positions.</string>
+    <string name="server_name">Server name</string>
+    <string name="share_my_location">📍 Share my location</string>
+    <string name="message_hint">Message</string>
+    <string name="shared_location">Shared location</string>
+    <string name="tap_to_open_maps">Tap to open in Maps</string>
+    <string name="join">Join</string>
 </resources>

@@ -62,19 +62,6 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/registerEmail" />
-            <EditText
-                android:id="@+id/Department"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                android:ems="10"
-                android:hint="Deparment name"
-                android:inputType="textPassword"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/registerPassword" />
 
             <EditText
                 android:id="@+id/registerPhone"
@@ -88,30 +75,9 @@
                 android:inputType="phone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/Department" />
+                app:layout_constraintTop_toBottomOf="@+id/registerPassword" />
 
-            <CheckBox
-                android:id="@+id/isAdmin"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:text="Register As Admin"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/registerPhone"
-                android:layout_marginLeft="16dp" />
 
-            <CheckBox
-                android:id="@+id/isUser"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                android:text="Register as Employee"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/isAdmin"
-                app:layout_constraintTop_toBottomOf="@+id/registerPhone"
-                android:layout_marginRight="16dp" />
 
             <Button
                 android:id="@+id/registerBtn"
@@ -123,7 +89,7 @@
                 android:text="Create Account"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/isUser" />
+                app:layout_constraintTop_toBottomOf="@+id/registerPhone" />
 
             <Button
                 android:id="@+id/gotoLogin"

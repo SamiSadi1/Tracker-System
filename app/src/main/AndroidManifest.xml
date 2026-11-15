@@ -42,9 +42,6 @@
             android:name=".MainActivity"
             android:exported="false" />
         <activity
-            android:name=".AdminActivity"
-            android:exported="false" />
-        <activity
             android:name=".LocationActivity"
             android:exported="false" />
         <activity
@@ -56,12 +53,21 @@
         <activity
             android:name=".NewMessageActivity"
             android:exported="false" />
+        <activity
+            android:name=".ChannelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CreateServerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BrowseServersActivity"
+            android:exported="false" />
 
         <!-- Keeps recording position in the background until the user stops it.
              foregroundServiceType is mandatory for targetSdk 34; "location" also
              means apps on Android 14+ need the location permission first. -->
         <service
-            android:name=".tracking.TrackingService"
+            android:name=".TrackingService"
             android:exported="false"
             android:foregroundServiceType="location" />
 

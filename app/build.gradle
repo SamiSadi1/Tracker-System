@@ -22,11 +22,11 @@ def supabaseAnonKey = System.getenv("SUPABASE_ANON_KEY")
         ?: supabaseProperties.getProperty("SUPABASE_ANON_KEY", "")
 
 android {
-    namespace 'com.example.trackingapplication'
+    namespace 'com.samisadi.nexus'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.example.trackingapplication"
+        applicationId "com.samisadi.nexus"
         minSdk 23
         targetSdk 34
         // Auto-update: every CI build gets a unique, increasing versionCode (from the
