@@ -1,15 +1,35 @@
-# Tracker-System — running the app
+# Nexus — communication + location sharing
 
-> **Two modes, one app.**
->
-> * **Offline mode** (default) — everything is stored in an on-device SQLite
->   database. Works the moment you install, no account anywhere, but data never
->   leaves the phone, so two phones cannot see each other.
-> * **Cloud mode** — add a Supabase URL + anon key (5 minutes, free) and the app
->   becomes a real communication app: accounts, messages and live locations sync
->   **between phones**. SQLite is kept as an offline cache/fallback.
->
-> The login screen tells you which mode the build is in.
+**Nexus** (`com.samisadi.nexus`) is a Discord-style communication app where
+location sharing lives inside the conversation instead of on a separate screen.
+
+| Concept | What it is |
+|---|---|
+| **Server** | a group people join (like a Discord server) |
+| **Channel** | `# general` for chatting, `📍 location` for sharing positions |
+| **Location message** | a share that drops your coordinates + address into the channel, tappable to open in Maps |
+| **Activity** | the standalone tracker screen, with optional background tracking |
+| **DMs** | direct messages between two accounts |
+
+There are **no admin/employee roles** any more — everyone is simply a member.
+
+## Quick start
+
+1. Install: `https://github.com/SamiSadi1/Tracker-System/releases/download/debug-latest/TrackerSystem-debug.apk`
+2. Register an account.
+3. **Create server** → it comes with `#general` and `📍 location`.
+4. Open a channel and either type, or tap **📍 Share my location**.
+5. To talk to one person instead: **DMs** on the server rail.
+
+> **This is a new app id.** It installs alongside the old
+> `com.example.trackingapplication`; uninstall the old one if you do not want both.
+
+## Two modes
+
+* **Offline** (default) — everything in on-device SQLite. Servers, channels,
+  messages and location shares all work, but only on that phone.
+* **Cloud** — add Supabase keys and servers/messages/locations sync between
+  phones. See **[SUPABASE-SETUP.md](SUPABASE-SETUP.md)**.
 
 ## 1. Install the APK on your phone
 

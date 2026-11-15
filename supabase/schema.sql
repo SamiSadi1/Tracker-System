@@ -13,9 +13,7 @@
 create table if not exists public.profiles (
     email       text primary key,
     name        text not null default '',
-    department  text not null default '',
     phone       text not null default '',
-    role        text not null default 'employee',
     created_at  timestamptz not null default now()
 );
 
@@ -77,6 +75,39 @@ create policy "locations updatable by owner"
     using (email = auth.jwt() ->> 'email')
     with check (email = auth.jwt() ->> 'email');
 
+-- ------------------------------------------------------- channel messages
+-- Messages posted inside a channel. A row is either text or a shared location.
+create table if not exists public.channel_messages (
+    id          bigserial primary key,
+    channel_id  bigint not null,
+    sender      text not null,
+    sender_name text not null default '',
+    body        text not null default '',
+    kind        text not null default 'text',
+    latitude    double precision,
+    longitude   double precision,
+    address     text not null default '',
+    sent_at     timestamptz not null default now()
+);
+
+create index if not exists channel_messages_channel_idx
+    on public.channel_messages (channel_id, sent_at);
+
+alter table public.channel_messages enable row level security;
+
+-- Signed-in users can read and post channel messages.
+drop policy if exists "channel messages readable by signed-in users" on public.channel_messages;
+create policy "channel messages readable by signed-in users"
+    on public.channel_messages for select
+    to authenticated
+    using (true);
+
+drop policy if exists "channel messages insertable by sender" on public.channel_messages;
+create policy "channel messages insertable by sender"
+    on public.channel_messages for insert
+    to authenticated
+    with check (sender = auth.jwt() ->> 'email');
+
 -- ---------------------------------------------------------------- messages
 create table if not exists public.messages (
     id          bigserial primary key,
@@ -125,9 +156,7 @@ create policy "messages updatable by recipient"
 -- failing with a NOT NULL violation.
 -- =====================================================================
 alter table public.profiles  alter column name       set default '';
-alter table public.profiles  alter column department set default '';
 alter table public.profiles  alter column phone      set default '';
-alter table public.profiles  alter column role       set default 'employee';
 alter table public.locations alter column name       set default '';
 alter table public.locations alter column address    set default '';
 alter table public.messages  alter column body       set default '';
