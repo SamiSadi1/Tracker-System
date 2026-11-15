@@ -65,14 +65,31 @@ Without this, a new account must click a link in an e-mail before it can sign in
 
 ## Step 4 — Copy the two values
 
-1. Left sidebar → **Project Settings** (gear icon) → **API**.
-2. Copy these two things:
-   * **Project URL** — looks like `https://abcdefghijkl.supabase.co`
-   * **anon public** key, under **Project API keys** — a very long string starting
-     with `eyJ...`
+> **The page moved.** Older guides say *Project Settings → API*; that page no
+> longer exists in projects created recently. It is now
+> **Settings → API Keys**.
 
-> Use the **anon / public** key. Never use the `service_role` key in a mobile
-> app — it bypasses all the security policies.
+1. Left sidebar → **Settings** (gear icon) → **API Keys**.
+2. Copy these two things:
+
+   * **Project URL** — looks like `https://abcdefghijkl.supabase.co`
+     (not the `supabase.com/dashboard/...` address from your browser bar)
+   * **Publishable key** — starts with `sb_publishable_...`
+     On an older project this row is labelled **anon public** and starts with `eyJ...`
+
+   Shortcut: the **Connect** button at the top of the project page shows both.
+
+3. **Do not copy** the other rows:
+
+   | Row | Verdict |
+   |---|---|
+   | Project URL | ✅ use it |
+   | Publishable key / anon public (`sb_publishable_…` or `eyJ…`) | ✅ use it |
+   | Secret key / service_role (`sb_secret_…`) | ❌ never — bypasses every security policy |
+   | JWT secret | ❌ never — lets anyone forge a login |
+
+   Supabase is retiring the legacy `eyJ…` keys in late 2026, so prefer the
+   `sb_publishable_…` value if both are shown. Both work in this app.
 
 ---
 
