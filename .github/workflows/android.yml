@@ -50,6 +50,24 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # Tells you, on every build, whether the cloud keys actually reached Gradle.
+      # Only the presence and length are printed — never the values.
+      - name: Verify Supabase configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "::warning title=Supabase::SUPABASE_URL is EMPTY -> this APK will be OFFLINE mode"
+          else
+            echo "::notice title=Supabase::SUPABASE_URL is set (${#SUPABASE_URL} characters) -> CLOUD mode"
+          fi
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning title=Supabase::SUPABASE_ANON_KEY is EMPTY -> this APK will be OFFLINE mode"
+          else
+            echo "::notice title=Supabase::SUPABASE_ANON_KEY is set (${#SUPABASE_ANON_KEY} characters)"
+          fi
+
       - name: Build debug APK
         env:
           # A never-repeating, always-increasing versionCode, so the package
