@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TrackingApplication</string>
+    <string name="app_name">Nexus</string>
     <string name="location">Location</string>
     <string name="location_tracking">Location tracking</string>
     <string name="location_help_employee">Your position is stored on this device only.</string>
@@ -28,8 +28,7 @@
     <string name="stop_background_tracking">Stop tracking</string>
     <string name="tracking_running">Tracking runs in the background until you stop it.</string>
     <string name="tracking_stopped">Tracking is off.</string>
-    <string name="app_name">Nexus</string>
-    <string name="create_server">Create server</string>
+        <string name="create_server">Create server</string>
     <string name="browse_servers">Browse servers</string>
     <string name="activity">Activity</string>
     <string name="no_servers_hint">You are not in any server yet.\n\nTap Create server to start one, or Browse servers to join one on this device.</string>
