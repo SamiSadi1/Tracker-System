@@ -50,7 +50,6 @@ public class RegisterActivity extends AppCompatActivity {
                         email.getText().toString(),
                         password.getText().toString(),
                         fullName.getText().toString(),
-                        "",
                         phone.getText().toString(),
                         true,
                         new Sync.Callback<TrackerDatabase.User>() {
