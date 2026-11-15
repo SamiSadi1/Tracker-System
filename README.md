@@ -59,7 +59,11 @@ No internet connection is required at any point.
 
 ## 1c. Enable cloud mode (cross-device messaging + live tracking)
 
-**You must do these three steps — I cannot create the project for you.**
+**You must do these steps — I cannot create the project for you.**
+Follow **[SUPABASE-SETUP.md](SUPABASE-SETUP.md)** for the click-by-click version
+(about 10 minutes, free).
+
+The short version:
 
 ### Step 1 — create the project
 
@@ -84,10 +88,12 @@ SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6...
 ```
 
-`local.properties` is git-ignored, so the key never becomes public. Rebuild
-(`./gradlew assembleDebug`) or push — CI reads the same values from
-`SUPABASE_URL` / `SUPABASE_ANON_KEY` environment variables if they are set as
-repository secrets.
+**If you install the CI-built APK** (the normal case), `local.properties` is not
+used — CI builds in the cloud. Add the same two values as GitHub **repository
+secrets** instead: *Settings → Secrets and variables → Actions* → `SUPABASE_URL`
+and `SUPABASE_ANON_KEY`, then rebuild. The workflow already passes them to Gradle.
+
+`local.properties` is git-ignored, so the key never becomes public.
 
 **Testing tip:** in *Authentication → Providers → Email*, turn **Confirm email**
 off while testing, otherwise a new account must click a link before signing in
