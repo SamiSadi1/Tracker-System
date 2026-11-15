@@ -56,6 +56,11 @@ jobs:
           # installer accepts each new build as an update of the previous one.
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: "1.${{ github.run_number }}"
+          # Cloud mode keys. Add them as repository secrets (Settings -> Secrets and
+          # variables -> Actions). If they are absent the APK still builds, it just
+          # stays in offline (SQLite-only) mode.
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           # --console=plain keeps the log line-based, so errors can be surfaced below.
           set -o pipefail
